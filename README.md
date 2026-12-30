@@ -1,36 +1,36 @@
 # ConvertShare
 
-**Could this New York City office building become housing?** Enter an address to see the building's profile and a preliminary eligibility check for office-to-residential conversion.
+ConvertShare checks whether a New York City office building could be converted to housing. You type in an address and get the building's profile, plus a first read on whether it's eligible.
 
-First place, 2026 ConTech Alliance Hackathon. Built by a team of four as a [four-hour prototype](https://www.civil.columbia.edu/news/columbia-ceem-student-rachel-huang-wins-first-place-contech-alliance-hackathon).
+Four of us built it as a [four-hour prototype](https://www.civil.columbia.edu/news/columbia-ceem-student-rachel-huang-wins-first-place-contech-alliance-hackathon) at the 2026 ConTech Alliance Hackathon, where it won first place.
 
-**[Try the live app](https://convertshare.lovable.app)** (for example, `120 Broadway`)
+[Try the live app](https://convertshare.lovable.app) with an address like `120 Broadway`.
 
 ![Eligibility result for 120 Broadway: all five checks pass](docs/images/eligibility-120-broadway.png)
 
-## Why it exists
+## Why we built it
 
-Zoning, permit, valuation and rent data for a New York building sit in separate places. That makes even a first look at a conversion slow. ConvertShare starts from one address and helps answer one early question: is this building worth a closer look?
+If you want to know whether an office building is worth converting, you have to look up its zoning, permits, valuation and local rents in separate places. That's slow, especially when all you need is a yes or no on whether to keep looking. We wanted one address to be enough to start.
 
-## What it checks
+## The eligibility check
 
-The eligibility check is based on the [467-m tax program and City of Yes zoning rules](https://comptroller.nyc.gov/reports/office-to-residential-conversions-in-nyc-economics-and-fiscal-estimates/).
+The rules come from the 467-m tax program and the City of Yes zoning changes. We used the [NYC Comptroller's report](https://comptroller.nyc.gov/reports/office-to-residential-conversions-in-nyc-economics-and-fiscal-estimates/) as our reference.
 
 | Check | Passes when | Why it matters |
 | --- | --- | --- |
-| Current use | The land use is commercial or office, or the building class is office, loft or store | 467-m applies to non-residential buildings |
-| Not a hotel | The building class does not start with `H` | Hotels are excluded from 467-m |
+| Current use | The land use is commercial or office, or the building class is office, loft or store | 467-m is for non-residential buildings |
+| Not a hotel | The building class doesn't start with `H` | 467-m excludes hotels |
 | Zoning | The primary district is on the app's list of districts that allow housing | Housing has to be allowed on the site |
-| Age | Built before 1991 | City of Yes extended conversion rules to buildings of this age |
+| Age | Built before 1991 | City of Yes opened conversion rules to buildings of this age |
 | Floor area ratio (FAR) | FAR is 12 or less, or the building predates 1968 | State law caps residential FAR at 12, with an exception for older buildings that include income-restricted homes |
 
-The app also notes whether a building is in Manhattan south of 96th Street, where the 467-m tax exemption is deeper (90% instead of 65%).
+Location matters too. In Manhattan south of 96th Street, the 467-m tax exemption is 90% instead of 65%, so the app points that out.
 
-## Worked example: 120 Broadway
+## Example: 120 Broadway
 
-120 Broadway is a 41-story building from 1915 with an FAR of 30.1. It passes all five checks; the FAR check passes because the building predates 1968.
+120 Broadway has 41 floors, dates from 1915 and has an FAR of 30.1. That's far above the cap of 12, but it still passes all five checks because it was built before 1968.
 
-The team's cost calculator, a separate prototype, then compared three levels of investment:
+We then ran it through our cost calculator, which is a separate prototype, at three levels of investment:
 
 | | Lean | Medium | Luxury |
 | --- | --- | --- | --- |
@@ -38,31 +38,31 @@ The team's cost calculator, a separate prototype, then compared three levels of 
 | Annual rent per sq ft | $45 | $85 | $120 |
 | Total development cost | $706M | $990M | $1,403M |
 | Net operating income | $30.4M | $67.8M | $100.8M |
-| **Yield on cost** | **4.30%** | **6.85%** | **7.19%** |
+| Yield on cost | 4.30% | 6.85% | 7.19% |
 
-Yield on cost is net operating income divided by total development cost (acquisition, hard costs and soft costs). The rents and costs are the calculator's default assumptions, not market findings. Under them, the lean conversion yields least because its lower rent outweighs its lower cost.
+Yield on cost is net operating income divided by total development cost, which covers acquisition plus hard and soft costs. The cheapest conversion has the lowest yield here: it saves on construction but gives up more in rent. Keep in mind that the rents and costs are the calculator's defaults. They aren't market data.
 
-## What is in this repository
+## What's in this repo
 
-This repository holds the main app: address search, property profile and eligibility check.
+This is the main app. It handles the address search and property profile, then runs the eligibility check.
 
-The hackathon project also included three companion prototypes, which the app links to under "Next Steps". Their code is not in this repository, and the links currently require a Lovable login.
+We also made three companion prototypes. The app links to them under "Next Steps", but their code isn't here and the links currently ask for a Lovable login.
 
-- **Permit Insight Pro:** permit history, open violations and a permit risk score
-- **NYC Conversion Insights:** the cost and yield calculator used above
-- **Rental Value Finder:** rental listings for comparison
+- Permit Insight Pro shows a building's permit history and open violations, with a risk score.
+- NYC Conversion Insights is the cost calculator from the example above.
+- Rental Value Finder looks up rental listings to compare.
 
 ## Data sources
 
-| Source | Used for |
+| Source | What we use it for |
 | --- | --- |
 | [NYC GeoSearch](https://geosearch.planninglabs.nyc) | Turning an address into a tax lot and building ID |
 | [PLUTO](https://data.cityofnewyork.us/d/64uk-42ks) | Zoning, building class, age, floors and floor area |
-| [DOB BIS job filings](https://data.cityofnewyork.us/d/ic3t-wcy2), [DOB NOW permits](https://data.cityofnewyork.us/d/rbx6-tga4), [DOB violations](https://data.cityofnewyork.us/d/3h2n-5cm9) | Permit and violation records. The app requests these but does not display them yet. |
+| [DOB BIS job filings](https://data.cityofnewyork.us/d/ic3t-wcy2), [DOB NOW permits](https://data.cityofnewyork.us/d/rbx6-tga4), [DOB violations](https://data.cityofnewyork.us/d/3h2n-5cm9) | Permit and violation records. The app requests these but doesn't show them yet. |
 
 ## Run it locally
 
-Built with React, TypeScript, Vite and Tailwind CSS, using [Lovable](https://lovable.dev). No API keys are needed.
+The app uses React, TypeScript, Vite and Tailwind CSS, and we built it with [Lovable](https://lovable.dev). You don't need any API keys.
 
 ```bash
 npm install
@@ -71,7 +71,8 @@ npm run dev
 
 ## Limits
 
-- This is a hackathon prototype and a first screen only. It is not legal, financial or engineering advice.
-- The check does not cover every 467-m requirement, such as income-restricted homes or how much of the original building must be kept.
-- Zoning is matched by district prefix. All `M1` manufacturing districts currently pass, which is probably too broad.
-- The companion prototypes used AI-generated summaries, which can be wrong. Verify any result with a qualified professional.
+This is a hackathon prototype. Use it as a first screen, not as legal, financial or engineering advice, and check any result with a qualified professional.
+
+- 467-m has requirements we don't check, such as income-restricted homes and how much of the original building has to stay.
+- Zoning is matched by district prefix. Every `M1` manufacturing district passes right now, which is probably too broad.
+- The companion prototypes used AI-generated summaries, and those can be wrong.
