@@ -58,6 +58,10 @@ We then ran it through our cost calculator, another companion prototype, at thre
 
 Yield on cost is net operating income divided by total development cost, which covers acquisition plus hard and soft costs. The cheapest conversion has the lowest yield here: it saves on construction but gives up more in rent. Keep in mind that the rents and costs are the calculator's defaults. They aren't market data.
 
+Every input can be changed, including added floor area and new floors. This screen shows a different, smaller building with 2,000 sq ft and three floors added:
+
+![Cost calculator with editable inputs and results for lean, medium and luxury scenarios](docs/images/cost-calculator.png)
+
 ## What's in this repo
 
 This is the main app. It handles the address search and property profile, then runs the eligibility check.
