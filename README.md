@@ -2,11 +2,17 @@
 
 ConvertShare checks whether a New York City office building could be converted to housing. You type in an address and get the building's profile, plus a first read on whether it's eligible.
 
-Four of us built it as a [four-hour prototype](https://www.civil.columbia.edu/news/columbia-ceem-student-rachel-huang-wins-first-place-contech-alliance-hackathon) at the 2026 ConTech Alliance Hackathon, where it won first place.
+Four of us built it as a four-hour prototype at the 2026 ConTech Alliance Hackathon, where it won first place.
 
 [Try the live app](https://convertshare.lovable.app) with an address like `120 Broadway`.
 
-![Eligibility result for 120 Broadway: all five checks pass](docs/images/eligibility-120-broadway.png)
+![ConvertShare home screen with an address search box](docs/images/home.jpg)
+
+## Demo
+
+[![Screen recording of ConvertShare and its companion prototypes](docs/images/demo.gif)](docs/demo.mp4)
+
+The recording walks through the main app and the three companion prototypes. [Watch it as a video](docs/demo.mp4) (27 seconds, no sound). It uses two different addresses along the way, so the building in the eligibility step isn't the one in the permit and cost steps. The 120 Broadway example below follows a single building.
 
 ## Why we built it
 
@@ -30,7 +36,15 @@ Location matters too. In Manhattan south of 96th Street, the 467-m tax exemption
 
 120 Broadway has 41 floors, dates from 1915 and has an FAR of 30.1. That's far above the cap of 12, but it still passes all five checks because it was built before 1968.
 
-We then ran it through our cost calculator, which is a separate prototype, at three levels of investment:
+![Map and property profile for 120 Broadway](docs/images/property-profile-120-broadway.jpg)
+
+![Eligibility result for 120 Broadway: all five checks pass](docs/images/eligibility-120-broadway.png)
+
+Permits tell a less tidy story. Permit Insight Pro, one of our companion prototypes, gave the building a risk score of 50 out of 100 because of 10 open violations.
+
+![Permit risk score, timeline and compliance flags for 120 Broadway](docs/images/permit-risk-120-broadway.png)
+
+We then ran it through our cost calculator, another companion prototype, at three levels of investment:
 
 | | Lean | Medium | Luxury |
 | --- | --- | --- | --- |
@@ -40,13 +54,15 @@ We then ran it through our cost calculator, which is a separate prototype, at th
 | Net operating income | $30.4M | $67.8M | $100.8M |
 | Yield on cost | 4.30% | 6.85% | 7.19% |
 
+![Charts comparing total development cost and yield on cost for the three scenarios](docs/images/cost-and-yield-120-broadway.png)
+
 Yield on cost is net operating income divided by total development cost, which covers acquisition plus hard and soft costs. The cheapest conversion has the lowest yield here: it saves on construction but gives up more in rent. Keep in mind that the rents and costs are the calculator's defaults. They aren't market data.
 
 ## What's in this repo
 
 This is the main app. It handles the address search and property profile, then runs the eligibility check.
 
-We also made three companion prototypes. The app links to them under "Next Steps", but their code isn't here and the links currently ask for a Lovable login.
+The three companion prototypes are separate. The app links to them under "Next Steps", but their code isn't here and the links currently ask for a Lovable login.
 
 - Permit Insight Pro shows a building's permit history and open violations, with a risk score.
 - NYC Conversion Insights is the cost calculator from the example above.
